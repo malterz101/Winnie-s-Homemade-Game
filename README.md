@@ -6,6 +6,7 @@ A color- and size-matching balloon game for toddlers, starring a girl and her Ca
 
 - `index.html` — the entire game (HTML/CSS/JS, artwork embedded inline)
 - `manifest.json` — Web App Manifest, so it can install as a standalone app
+- `sw.js` — service worker that caches the app so it works fully offline
 - `icon-192.png`, `icon-512.png` — app icons (Android/Chrome)
 - `apple-touch-icon.png` — app icon (iOS/Safari)
 
@@ -42,6 +43,12 @@ Once it's live on that URL (PWA installs need a real hosted URL, not a downloade
 **iPhone (Safari):**
 1. Open the URL in Safari.
 2. Tap the **Share** icon → **Add to Home Screen**.
+
+## Making it work offline
+
+The service worker (`sw.js`) caches the whole app the first time you open it. After that first visit (while online), it'll keep working with no internet connection — just open it from the home screen icon like normal.
+
+If you update the home screen icon from an *older* version of this app (before `sw.js` existed), open the page once while connected to the internet so the service worker can install — after that it's fully offline.
 
 ## Editing later
 
